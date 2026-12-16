@@ -8,8 +8,67 @@
 </head>
 <body>
   <main class="game-shell">
-    <canvas id="game-canvas" aria-label="Amber Potentiometer game canvas"></canvas>
+    <section class="game-frame" aria-label="Amber Potentiometer Game">
+      <header class="hud-top">
+        <div class="hud-brand">
+          <span class="hud-title">AMBER POTENTIOMETER</span>
+          <span class="hud-level" id="hud-level">CAVERN 01</span>
+        </div>
+        <div class="hud-metrics">
+          <div class="metric-pill">
+            <span class="metric-label">MOTOR A</span>
+            <span class="metric-value" id="hud-voltage-a">--.- V</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label">MOTOR B</span>
+            <span class="metric-value" id="hud-voltage-b">--.- V</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label">RINGS</span>
+            <span class="metric-value" id="hud-rings">0 / 2</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="canvas-stage">
+        <canvas id="game-canvas" aria-label="Amber Potentiometer game canvas"></canvas>
+
+        <div id="state-overlay" class="state-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+          <div class="overlay-card">
+            <p class="overlay-kicker" id="overlay-kicker">G1195 • FOSSILIZED CAVERN</p>
+            <h1 class="overlay-title" id="overlay-title">AMBER POTENTIOMETER</h1>
+            <p class="overlay-desc" id="overlay-desc">
+              Slide wiper contacts along amber-resin tracks to divide voltage between twin motors and align the coupled puzzle rings.
+            </p>
+            <div id="level-select-grid" class="level-select-grid" hidden></div>
+            <div class="overlay-actions">
+              <button type="button" id="btn-primary" class="btn btn-primary">START</button>
+              <button type="button" id="btn-secondary" class="btn btn-secondary" hidden>MAIN MENU</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="hud-bottom">
+        <div class="controls-hint">
+          <span>DRAG WIPER TO DIVIDE VOLTAGE</span>
+          <span class="sep">•</span>
+          <span>R: RESTART</span>
+          <span class="sep">•</span>
+          <span>SPACE: PAUSE</span>
+        </div>
+        <div class="hud-bottom-right">
+          <button type="button" id="btn-mute" class="btn-mute" aria-pressed="false">SOUND: ON</button>
+          <div class="status-pill" id="hud-status">MENU</div>
+        </div>
+      </footer>
+    </section>
   </main>
+  <script src="physics.js"></script>
+  <script src="input.js"></script>
+  <script src="renderer.js"></script>
+  <script src="levels.js"></script>
+  <script src="audio.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
